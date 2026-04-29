@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: consul
+  labels:
+    app: consul
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: consul
+  template:
+    metadata:
+      labels:
+        app: consul
+    spec:
+      containers:
+      - name: consul
+        image: consul:1.15.0
+        ports:
+        - containerPort: 8500
+        - containerPort: 8600
+        - containerPort: 8301
+        - containerPort: 8302
+        command:
+        - consul
+        - agent
+        - -dev
+        - -client=0.0.0.0
+        resources:
+          limits:
+            cpu: "500m"
+            memory: "512Mi"
+          requests:
+            cpu: "200m"
+            memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: consul
+spec:
+  selector:
+    app: consul
+  ports:
+  - port: 8500
+    targetPort: 8500
+    nodePort: 30050
+  - port: 8600
+    targetPort: 8600
+    protocol: UDP
+  type: NodePort

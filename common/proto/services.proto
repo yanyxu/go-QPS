@@ -1,0 +1,148 @@
+syntax = "proto3";
+
+package services;
+
+option go_package = "common/proto";
+
+// User服务接口
+service UserService {
+  rpc GetUser(GetUserRequest) returns (GetUserResponse);
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+  rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse);
+  rpc DeleteUser(DeleteUserRequest) returns (DeleteUserResponse);
+}
+
+// Stats服务接口
+service StatsService {
+  rpc RecordRequest(RecordRequestRequest) returns (RecordRequestResponse);
+  rpc GetStats(GetStatsRequest) returns (GetStatsResponse);
+}
+
+// Cache服务接口
+service CacheService {
+  rpc GetCache(GetCacheRequest) returns (GetCacheResponse);
+  rpc SetCache(SetCacheRequest) returns (SetCacheResponse);
+  rpc DeleteCache(DeleteCacheRequest) returns (DeleteCacheResponse);
+}
+
+// User相关消息
+message GetUserRequest {
+  int32 id = 1;
+}
+
+message GetUserResponse {
+  int32 code = 1;
+  string message = 2;
+  User user = 3;
+}
+
+message CreateUserRequest {
+  string username = 1;
+  string email = 2;
+}
+
+message CreateUserResponse {
+  int32 code = 1;
+  string message = 2;
+  User user = 3;
+}
+
+message UpdateUserRequest {
+  int32 id = 1;
+  string username = 2;
+  string email = 3;
+}
+
+message UpdateUserResponse {
+  int32 code = 1;
+  string message = 2;
+  User user = 3;
+}
+
+message DeleteUserRequest {
+  int32 id = 1;
+}
+
+message DeleteUserResponse {
+  int32 code = 1;
+  string message = 2;
+}
+
+// Stats相关消息
+message RecordRequestRequest {
+  string path = 1;
+  string method = 2;
+  int32 status = 3;
+  int64 latency = 4;
+  string ip = 5;
+  string user_agent = 6;
+}
+
+message RecordRequestResponse {
+  int32 code = 1;
+  string message = 2;
+}
+
+message GetStatsRequest {
+  string path = 1;
+  int64 start_time = 2;
+  int64 end_time = 3;
+}
+
+message GetStatsResponse {
+  int32 code = 1;
+  string message = 2;
+  repeated RequestStats stats = 3;
+}
+
+// Cache相关消息
+message GetCacheRequest {
+  string key = 1;
+}
+
+message GetCacheResponse {
+  int32 code = 1;
+  string message = 2;
+  string value = 3;
+  bool found = 4;
+}
+
+message SetCacheRequest {
+  string key = 1;
+  string value = 2;
+  int64 expiration = 3;
+}
+
+message SetCacheResponse {
+  int32 code = 1;
+  string message = 2;
+}
+
+message DeleteCacheRequest {
+  string key = 1;
+}
+
+message DeleteCacheResponse {
+  int32 code = 1;
+  string message = 2;
+}
+
+// 数据模型
+message User {
+  int32 id = 1;
+  string username = 2;
+  string email = 3;
+  string created_at = 4;
+  string updated_at = 5;
+}
+
+message RequestStats {
+  int32 id = 1;
+  string path = 2;
+  string method = 3;
+  int32 status = 4;
+  int64 latency = 5;
+  string ip = 6;
+  string user_agent = 7;
+  string created_at = 8;
+}
