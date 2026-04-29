@@ -1,0 +1,55 @@
+# Compiled binaries
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Go build artifacts
+*.o
+*.a
+*.test
+*.out
+
+# Go module cache
+go.sum
+
+# Vendor directory
+vendor/
+
+# IDE and editor directories
+.idea/
+.vscode/
+.project
+.classpath
+*.swp
+*.swo
+*~
+
+# Log files
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+
+# Build output
+build/
+dist/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# Docker build artifacts
+.dockerignore
+
+# Kubernetes secrets
+*.secret.yaml
+*.key
+*.pem
